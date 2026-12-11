@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="axis-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#97144D" />
+      <stop offset="100%" stop-color="#600B31" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="44" fill="url(#axis-grad)" />
+  <!-- Axis Bank stylized 'A' chevron -->
+  <path d="M 52,148 L 82,148 L 126,52 L 96,52 Z" fill="#ffffff" />
+  <polygon points="112,148 148,148 130,104" fill="#ffffff" />
+</svg>

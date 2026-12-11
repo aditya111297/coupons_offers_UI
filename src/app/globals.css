@@ -1,0 +1,832 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════
+   DEALQUEST — Professional Design System
+   Typography : Main Headings: Baloo 2 (700 / 800)
+                Subheadings & Body: Nunito (400 / 500 / 600)
+   Font scale : xs(12) sm(14) base(16) lg(18) xl(20) 2xl(24) 3xl(30) 4xl(36) 5xl(48)
+   Weights    : font-normal(400)  font-medium(500)  font-semibold(600)  font-bold(700)
+   Radius     : rounded-lg(8px)  rounded-xl(12px)  rounded-2xl(16px)  rounded-full(pill)
+   Shadows    : shadow-card  shadow-card-hover  shadow-dropdown  shadow-btn-blue
+════════════════════════════════════════════════════════════════ */
+
+/* ── Global typography defaults (base layer — utility classes still win) ──
+   One source of truth for heading scale so every page renders identically
+   even if a component forgets its size classes. */
+@layer base {
+   :root {
+      --font-display: 'Baloo 2', cursive, sans-serif;
+      --font-body: 'Nunito', sans-serif;
+   }
+
+   body {
+      font-family: var(--font-body), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-weight: 400;
+   }
+
+   h1 {
+      @apply font-display font-bold text-2xl md:text-3xl text-gray-900 dark:text-white;
+      letter-spacing: -0.01em;
+   }
+
+   h2 {
+      @apply font-display font-bold text-xl md:text-2xl text-gray-900 dark:text-white;
+      letter-spacing: -0.01em;
+   }
+
+   h3 {
+      @apply font-display font-bold text-base md:text-lg text-gray-900 dark:text-white;
+   }
+
+   h4 {
+      @apply font-display font-semibold text-sm md:text-base text-gray-900 dark:text-white;
+   }
+
+   h5, h6 {
+      @apply font-display font-semibold text-sm text-gray-900 dark:text-white;
+   }
+}
+
+/* ── Headings Typography Rules (Baloo 2) ──
+   Maintain playful, rounded appearance without making text excessively thick.
+   Avoid font weight 900. */
+.font-display {
+   font-family: var(--font-display), 'Baloo 2', cursive, sans-serif;
+}
+
+.font-display.font-black {
+   font-weight: 700;
+}
+
+.font-display.font-extrabold {
+   font-weight: 800;
+}
+
+/* ── Shared layout primitives (components layer)
+   .page-container : THE page grid — same max width + gutters as Header/Footer.
+   .landing-section: standard vertical rhythm between homepage sections.
+   .page-shell     : standard top/bottom padding for a routed page. ── */
+@layer components {
+   .page-container {
+      @apply w-full max-w-full min-w-0 px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12;
+   }
+
+   .landing-section {
+      @apply page-container py-2 md:py-4;
+   }
+
+   .page-shell {
+      @apply w-full max-w-full min-w-0 pt-3 pb-16;
+   }
+}
+
+/* ── Reset & Base ── */
+html,
+body {
+   max-width: 100%;
+   overflow-x: hidden;
+   position: relative;
+}
+
+*,
+*::before,
+*::after {
+   box-sizing: border-box;
+}
+
+a,
+a:hover,
+a:focus,
+a:active,
+button,
+button:hover,
+button:focus {
+   text-decoration: none !important;
+}
+
+img {
+   max-width: 100%;
+   height: auto;
+   display: block;
+}
+
+/* ── Material Symbols global baseline reset ──
+   Material Symbols are a ligature font — without this, icons inherit
+   body line-height (1.5) and render taller than the surrounding text,
+   misaligning in flex rows and inflating pill/badge heights.
+
+   Rules applied:
+   · display: inline-flex + align-items: center  →  icon glyph sits centred
+     within its own inline box, not on the text baseline
+   · line-height: 1                              →  icon box is exactly 1em tall
+   · vertical-align: middle                      →  aligns the box to mid-cap
+     height of neighbouring text (best for mixed icon+text rows)
+   · user-select: none + pointer-events: none    →  icons are decorative;
+     parent buttons/links handle interaction
+   · font-variation-settings                     →  consistent weight/optical
+     size across all icons (filled variant overrides below) */
+.material-symbols-outlined {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   flex-shrink: 0;
+   line-height: 1;
+   vertical-align: middle;
+   user-select: none;
+   pointer-events: none;
+   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+   /* Prevent the icon from inheriting italic or underline from parent links */
+   font-style: normal;
+   text-decoration: none;
+}
+.material-symbols-outlined {
+    font-size: 18px !important;
+}
+
+/* ─── Material Symbol Size Utilities & Overrides ───
+   Preserves the global 18px baseline by default, while allowing targeted icons
+   and components with explicit text size classes to render at their exact intended scale. */
+.material-symbols-outlined.icon-10, .material-symbols-outlined.text-\[10px\], .material-symbols-outlined[class*="text-[10px]"] { font-size: 10px !important; }
+.material-symbols-outlined.icon-11, .material-symbols-outlined.text-\[11px\], .material-symbols-outlined[class*="text-[11px]"] { font-size: 11px !important; }
+.material-symbols-outlined.icon-12, .material-symbols-outlined.text-\[12px\], .material-symbols-outlined[class*="text-[12px]"] { font-size: 12px !important; }
+.material-symbols-outlined.icon-13, .material-symbols-outlined.text-\[13px\], .material-symbols-outlined[class*="text-[13px]"] { font-size: 13px !important; }
+.material-symbols-outlined.icon-14, .material-symbols-outlined.text-\[14px\], .material-symbols-outlined[class*="text-[14px]"] { font-size: 14px !important; }
+.material-symbols-outlined.icon-15, .material-symbols-outlined.text-\[15px\], .material-symbols-outlined[class*="text-[15px]"] { font-size: 15px !important; }
+.material-symbols-outlined.icon-16, .material-symbols-outlined.text-\[16px\], .material-symbols-outlined[class*="text-[16px]"] { font-size: 16px !important; }
+.material-symbols-outlined.icon-17, .material-symbols-outlined.text-\[17px\], .material-symbols-outlined[class*="text-[17px]"] { font-size: 17px !important; }
+.material-symbols-outlined.icon-18, .material-symbols-outlined.text-\[18px\], .material-symbols-outlined[class*="text-[18px]"] { font-size: 18px !important; }
+.material-symbols-outlined.icon-19, .material-symbols-outlined.text-\[19px\], .material-symbols-outlined[class*="text-[19px]"] { font-size: 19px !important; }
+.material-symbols-outlined.icon-20, .material-symbols-outlined.text-\[20px\], .material-symbols-outlined[class*="text-[20px]"] { font-size: 20px !important; }
+.material-symbols-outlined.icon-22, .material-symbols-outlined.text-\[22px\], .material-symbols-outlined[class*="text-[22px]"] { font-size: 22px !important; }
+.material-symbols-outlined.icon-24, .material-symbols-outlined.text-\[24px\], .material-symbols-outlined[class*="text-[24px]"] { font-size: 24px !important; }
+.material-symbols-outlined.icon-26, .material-symbols-outlined.text-\[26px\], .material-symbols-outlined[class*="text-[26px]"] { font-size: 26px !important; }
+.material-symbols-outlined.icon-28, .material-symbols-outlined.text-\[28px\], .material-symbols-outlined[class*="text-[28px]"] { font-size: 28px !important; }
+.material-symbols-outlined.icon-30, .material-symbols-outlined.text-\[30px\], .material-symbols-outlined[class*="text-[30px]"] { font-size: 30px !important; }
+.material-symbols-outlined.icon-32, .material-symbols-outlined.text-\[32px\], .material-symbols-outlined[class*="text-[32px]"] { font-size: 32px !important; }
+.material-symbols-outlined.icon-36, .material-symbols-outlined.text-\[36px\], .material-symbols-outlined[class*="text-[36px]"] { font-size: 36px !important; }
+.material-symbols-outlined.icon-40, .material-symbols-outlined.text-\[40px\], .material-symbols-outlined[class*="text-[40px]"] { font-size: 40px !important; }
+.material-symbols-outlined.icon-48, .material-symbols-outlined.text-\[48px\], .material-symbols-outlined[class*="text-[48px]"] { font-size: 48px !important; }
+.material-symbols-outlined.icon-110 { font-size: 110px !important; }
+.material-symbols-outlined.icon-130 { font-size: 130px !important; }
+.material-symbols-outlined[class*="text-[8rem]"] { font-size: 8rem !important; }
+
+/* Tailwind named font-size utilities */
+.material-symbols-outlined.text-xs { font-size: 12px !important; }
+.material-symbols-outlined.text-sm { font-size: 14px !important; }
+.material-symbols-outlined.text-base { font-size: 16px !important; }
+.material-symbols-outlined.text-lg { font-size: 18px !important; }
+.material-symbols-outlined.text-xl { font-size: 20px !important; }
+.material-symbols-outlined.text-2xl { font-size: 24px !important; }
+.material-symbols-outlined.text-3xl { font-size: 30px !important; }
+.material-symbols-outlined.text-4xl { font-size: 36px !important; }
+
+/* Responsive utility support for md / sm */
+@media (min-width: 640px) {
+  .material-symbols-outlined.sm\:icon-14, .material-symbols-outlined.sm\:text-\[14px\], .material-symbols-outlined[class*="sm:text-[14px]"] { font-size: 14px !important; }
+  .material-symbols-outlined.sm\:icon-16, .material-symbols-outlined.sm\:text-\[16px\], .material-symbols-outlined[class*="sm:text-[16px]"] { font-size: 16px !important; }
+  .material-symbols-outlined.sm\:icon-20, .material-symbols-outlined.sm\:text-\[20px\], .material-symbols-outlined[class*="sm:text-[20px]"] { font-size: 20px !important; }
+  .material-symbols-outlined.sm\:icon-22, .material-symbols-outlined.sm\:text-\[22px\], .material-symbols-outlined[class*="sm:text-[22px]"] { font-size: 22px !important; }
+  .material-symbols-outlined.sm\:icon-24, .material-symbols-outlined.sm\:text-\[24px\], .material-symbols-outlined[class*="sm:text-[24px]"] { font-size: 24px !important; }
+  .material-symbols-outlined.sm\:icon-26, .material-symbols-outlined.sm\:text-\[26px\], .material-symbols-outlined[class*="sm:text-[26px]"] { font-size: 26px !important; }
+}
+@media (min-width: 768px) {
+  .material-symbols-outlined.md\:icon-28, .material-symbols-outlined.md\:text-\[28px\], .material-symbols-outlined[class*="md:text-[28px]"] { font-size: 28px !important; }
+}
+
+/* Also support inline CSS variable --icon-size */
+.material-symbols-outlined[style*="--icon-size"] {
+    font-size: var(--icon-size) !important;
+}
+.material-symbols-filled {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   flex-shrink: 0;
+   line-height: 1;
+   vertical-align: middle;
+   user-select: none;
+   pointer-events: none;
+   font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+   font-style: normal;
+   text-decoration: none;
+}
+
+/* ===== FORCE SCROLL RESET & NO HORIZONTAL OVERFLOW =====
+   !important kept intentionally: this is a hard safety net against any
+   descendant introducing horizontal overflow or a stray inline height. */
+html,
+body {
+   height: auto !important;
+   overflow-x: clip !important;
+   max-width: 100% !important;
+   width: 100% !important;
+}
+
+/* ── Navigation: dropdown hover reveal (Header notifications panel) ── */
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+   opacity: 1;
+   visibility: visible;
+   pointer-events: auto;
+   transform: translateY(0);
+}
+
+.dropdown-menu {
+   transform: translateY(-6px);
+   transition: opacity 0.22s cubic-bezier(.4, 0, .2, 1), visibility 0.22s, transform 0.22s cubic-bezier(.4, 0, .2, 1);
+}
+
+.dropdown-menu::before {
+   content: '';
+   position: absolute;
+   top: -16px;
+   left: 0;
+   right: 0;
+   height: 16px;
+}
+
+/* ── Notifications panel shell (Header.tsx) ── */
+.mega-menu-panel {
+   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.06);
+   border: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+/* ── Nav bar link (Header/StoresDropdown/MegaMenu triggers) ── */
+.nav-animated-link {
+   position: relative;
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   padding: 8px 14px;
+   border-radius: 10px;
+   font-weight: 700;
+   font-size: 13.5px;
+   color: rgba(255, 255, 255, 0.88);
+   text-decoration: none !important;
+   transition: all 0.15s ease;
+   white-space: nowrap;
+}
+
+.nav-animated-link:hover {
+   color: #fff;
+   background: rgba(255, 255, 255, 0.12);
+   text-decoration: none !important;
+}
+
+.nav-animated-link.active-nav {
+   color: #fff;
+   background: rgba(255, 255, 255, 0.18);
+   text-decoration: none !important;
+}
+
+/* ── Nav dropdown trigger (Categories) ── */
+.nav-dropdown-btn {
+   position: relative;
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   padding: 8px 14px;
+   border-radius: 10px;
+   font-weight: 700;
+   font-size: 13.5px;
+   color: rgba(255, 255, 255, 0.88);
+   border: none;
+   background: transparent;
+   cursor: pointer;
+   transition: all 0.15s ease;
+   white-space: nowrap;
+}
+
+.nav-dropdown-btn:hover {
+   color: #fff;
+   background: rgba(255, 255, 255, 0.12);
+}
+
+.nav-dropdown-btn .chevron {
+   transition: transform 0.2s ease;
+}
+
+.dropdown:hover .nav-dropdown-btn .chevron {
+   transform: rotate(180deg);
+}
+
+/* ── Scrollbar ── */
+.hide-scrollbar {
+   -ms-overflow-style: none;
+   scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+   display: none;
+}
+
+/* ── Marquee (TopPromoBar ticker) ── */
+.marquee-container {
+   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 20px, black calc(100% - 20px), transparent 100%);
+   mask-image: linear-gradient(to right, transparent 0%, black 20px, black calc(100% - 20px), transparent 100%);
+}
+
+@keyframes marquee {
+   from {
+      transform: translate3d(0, 0, 0);
+   }
+
+   to {
+      transform: translate3d(-50%, 0, 0);
+   }
+}
+
+.marquee-track,
+.animate-marquee {
+   display: flex;
+   width: max-content;
+   flex-shrink: 0;
+   will-change: transform;
+   animation: marquee 80s linear infinite;
+}
+
+.marquee-track:hover,
+.animate-marquee:hover {
+   animation-play-state: paused;
+}
+
+.marquee-group {
+   display: flex;
+   align-items: center;
+   flex-shrink: 0;
+}
+
+/* ── Theme toggle (TopPromoBar) ── */
+.theme-toggle-btn {
+   outline: none;
+}
+
+.theme-toggle-container {
+   display: flex;
+   align-items: center;
+   position: relative;
+   width: 52px;
+   height: 26px;
+   border-radius: 13px;
+   border: 1px solid rgba(255, 255, 255, 0.25);
+   background: rgba(255, 255, 255, 0.12);
+   padding: 2px;
+   cursor: pointer;
+   transition: background 0.3s, border-color 0.3s;
+   overflow: hidden;
+}
+
+.theme-toggle-container:hover {
+   background: rgba(255, 255, 255, 0.2);
+   border-color: rgba(255, 255, 255, 0.5);
+}
+
+.theme-toggle-icons {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   width: 100%;
+   padding: 0 3px;
+   position: absolute;
+   left: 0;
+   top: 50%;
+   transform: translateY(-50%);
+   z-index: 1;
+}
+
+.theme-toggle-icons span {
+   opacity: 0.4;
+   font-size: 12px;
+}
+
+.theme-toggle-knob {
+   position: absolute;
+   top: 2px;
+   left: 2px;
+   width: 18px;
+   height: 18px;
+   border-radius: 50%;
+   background: white;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   transition: transform 0.3s cubic-bezier(.4, 0, .2, 1);
+   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.sun-icon {
+   opacity: 1;
+   position: absolute;
+   transition: opacity 0.3s ease;
+}
+
+.moon-icon {
+   opacity: 0;
+   position: absolute;
+   transition: opacity 0.3s ease;
+}
+
+/* Dark mode styles (html.dark toggled by TopPromoBar) */
+html.dark .theme-toggle-knob {
+   transform: translateX(28px);
+}
+
+html.dark .sun-icon {
+   opacity: 0;
+}
+
+html.dark .moon-icon {
+   opacity: 1;
+}
+
+html.dark .theme-toggle-container {
+   background: rgba(96, 165, 250, 0.2);
+   border-color: rgba(96, 165, 250, 0.4);
+}
+
+
+
+/* ── Category directory list card (CategoryListCard.tsx) ── */
+.category-card {
+   transition: opacity 0.2s, transform 0.2s;
+}
+
+/* ── Category directory empty state (CategoryDirectory.tsx)
+   Note: kept exactly as-is to preserve current production behavior — the
+   empty state is only shown via the (never-applied) .show class today. ── */
+#no-results {
+   display: none;
+}
+
+#no-results.show {
+   display: flex;
+}
+
+/* ── Promo bar (TopPromoBar.tsx) ── */
+#top-promo-bar {
+   overflow: hidden;
+}
+
+#top-promo-bar>div {
+   align-items: stretch;
+   min-height: 44px;
+}
+
+/* ── Hero (HeroSection.tsx) ──
+   Hero: ALWAYS side-by-side (row) at desktop widths, never stacked. */
+.hero-row {
+   display: flex !important;
+   flex-direction: row !important;
+   width: 100%;
+   height: 100% !important;
+   min-height: 0 !important;
+   touch-action: pan-y;
+}
+
+.hero-text-col {
+   width: 55% !important;
+   flex: 0 0 55% !important;
+   padding: clamp(10px, 2.5vw, 44px) !important;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   position: relative;
+   z-index: 20;
+   overflow: visible;
+   align-self: stretch;
+}
+
+.hero-img-col {
+   width: 45% !important;
+   flex: 0 0 45% !important;
+   position: relative;
+   overflow: visible;
+   min-height: 240px;
+   align-self: stretch;
+   background: transparent;
+}
+
+.hero-img-col img {
+   position: absolute !important;
+   inset: 0 !important;
+   width: 100% !important;
+   height: 100% !important;
+   object-fit: cover !important;
+}
+
+/* Hero title/desc/btns: scale with viewport so nothing overflows */
+#heroTitle {
+   font-size: clamp(13px, 3.2vw, 46px) !important;
+   line-height: 1.15 !important;
+   margin-bottom: clamp(4px, 0.8vw, 12px) !important;
+   max-width: 100%;
+   word-break: break-word;
+}
+
+#heroDescription {
+   font-size: clamp(10px, 1.2vw, 17px) !important;
+   margin-bottom: clamp(6px, 1vw, 18px) !important;
+   line-height: 1.5;
+}
+
+#ctaButton,
+#secondaryButton {
+   font-size: clamp(9px, 1vw, 13px) !important;
+   padding: clamp(5px, 0.9vw, 11px) clamp(8px, 1.8vw, 28px) !important;
+   white-space: nowrap !important;
+}
+
+/* ── Brand Synchronized Strip (Home Hero Section) ── */
+.brand-strip {
+   background-color: #ffffff;
+   border-radius: 0 0 16px 16px;
+   width: 100%;
+   height: 48px !important;
+   min-height: 48px !important;
+   max-height: 48px !important;
+   box-sizing: border-box;
+   overflow-x: auto;
+   overflow-y: hidden;
+   position: relative;
+   display: flex !important;
+   align-items: center;
+   padding: 0;
+   scrollbar-width: none;
+   -ms-overflow-style: none;
+   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 48px, black calc(100% - 48px), transparent 100%);
+   mask-image: linear-gradient(to right, transparent 0%, black 48px, black calc(100% - 48px), transparent 100%);
+}
+
+html.dark .brand-strip,
+.dark .brand-strip {
+   background-color: #2F2F2F;
+}
+
+.brand-strip::-webkit-scrollbar {
+   display: none;
+}
+
+.brand-strip-track {
+   display: flex;
+   align-items: center;
+   flex-wrap: nowrap;
+   width: max-content;
+   flex-shrink: 0;
+   gap: 10px;
+   padding: 0 16px;
+   height: 100%;
+}
+
+.brand-strip .brand-btn {
+   display: inline-flex !important;
+   align-items: center !important;
+   justify-content: center !important;
+   flex-shrink: 0 !important;
+   padding: 6px 16px !important;
+   font-size: 13px !important;
+   font-weight: 700;
+   color: #6b7280;
+   border-radius: 8px;
+   border: 2px solid transparent;
+   background: transparent;
+   cursor: pointer;
+   white-space: nowrap !important;
+   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html.dark .brand-strip .brand-btn,
+.dark .brand-strip .brand-btn {
+   color: #d1d5db;
+}
+
+@media (min-width: 768px) {
+   .brand-strip {
+      padding: 0 !important;
+      display: flex !important;
+      height: 48px !important;
+      min-height: 48px !important;
+      max-height: 48px !important;
+   }
+
+   .brand-strip .brand-btn {
+      padding: 6px 18px !important;
+      font-size: 13.5px !important;
+      flex-shrink: 0 !important;
+      border-radius: 8px;
+   }
+}
+
+/* Blue card strip: ALWAYS 1 row, 3 equal cols */
+.blue-strip {
+   display: grid !important;
+   grid-template-columns: repeat(3, 1fr) !important;
+   grid-template-rows: 1fr !important;
+   gap: 0 !important;
+   padding: 0 4px !important;
+   background-color: #ffffff;
+   border-radius: 0 0 16px 16px;
+   width: 100%;
+   height: 48px !important;
+   min-height: 48px !important;
+   max-height: 48px !important;
+   box-sizing: border-box;
+   overflow: hidden;
+}
+
+html.dark .blue-strip,
+.dark .blue-strip {
+   background-color: #2F2F2F;
+}
+
+html.dark .blue-strip .blue-btn,
+.dark .blue-strip .blue-btn {
+   color: #d1d5db;
+}
+
+.blue-strip .blue-btn {
+   display: flex !important;
+   align-items: center !important;
+   justify-content: center !important;
+   padding: 0 4px !important;
+   height: 100% !important;
+   font-size: clamp(10px, 1vw, 13px) !important;
+   font-weight: 700;
+   color: #6b7280;
+   border-radius: 8px;
+   border: none;
+   background: transparent;
+   cursor: pointer;
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+   min-width: 0;
+   transition: background 0.15s, color 0.15s;
+}
+
+/* ── Responsive mobile header ── */
+@media (max-width: 480px) {
+   .hero-row {
+      min-height: 160px;
+   }
+
+   .hero-img-col {
+      min-height: 160px;
+   }
+
+   .hero-text-col {
+      padding: 8px 10px !important;
+   }
+
+   #heroTitle {
+      font-size: clamp(14px, 4.5vw, 22px) !important;
+   }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MOBILE RESPONSIVE FIXES (<=1024px)
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+
+   header {
+      flex-wrap: wrap;
+   }
+
+   /* Hero row: clean stacked layout preserving all text and CTA buttons */
+   .hero-row {
+      height: auto !important;
+      min-height: 240px !important;
+      max-height: none !important;
+      display: flex !important;
+      flex-direction: column-reverse !important;
+      position: relative !important;
+      overflow: hidden !important;
+   }
+
+   .hero-img-col {
+      height: 180px !important;
+      min-height: 180px !important;
+      max-height: 220px !important;
+      width: 100% !important;
+      flex: 0 0 auto !important;
+      position: relative !important;
+      inset: auto !important;
+      z-index: 1 !important;
+      overflow: hidden !important;
+      background: transparent;
+   }
+
+   .hero-img-col img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      object-position: center center !important;
+      position: absolute !important;
+      inset: 0 !important;
+      display: block !important;
+   }
+
+   .hero-text-col {
+      flex: 1 1 auto !important;
+      width: 100% !important;
+      position: relative !important;
+      inset: auto !important;
+      height: auto !important;
+      padding: 16px 20px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      justify-content: center !important;
+      text-align: left !important;
+      z-index: 2 !important;
+   }
+
+   #heroTitle {
+      font-size: 1.35rem !important;
+      line-height: 1.25 !important;
+      margin-bottom: 8px !important;
+      pointer-events: auto;
+   }
+
+   #heroDescription {
+      display: -webkit-box !important;
+      -webkit-line-clamp: 2 !important;
+      -webkit-box-orient: vertical !important;
+      overflow: hidden !important;
+      margin-bottom: 12px !important;
+   }
+
+   #ctaButton,
+   #secondaryButton {
+      display: inline-flex !important;
+   }
+
+   /* Hero columns & strips on tablet and mobile */
+   #heroMainGrid > .md\:col-span-8,
+   #heroMainGrid > [class*="md:col-span-8"] {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+   }
+
+   .brand-strip {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+   }
+
+   /* Blue card column in hero is displayed on mobile so both carousels are active */
+   #heroMainGrid > .md\:col-span-4 {
+      display: flex !important;
+      border-radius: 16px;
+      margin-top: 4px;
+   }
+
+   /* Hero section: edge-to-edge card */
+   #heroMainGrid {
+      border-radius: 16px;
+      overflow: hidden;
+      max-width: 100%;
+   }
+
+   /* Section headers: stack on mobile even when a section uses md:flex-row */
+   section .flex.flex-col.md\:flex-row.justify-between {
+      flex-direction: column !important;
+   }
+}
+
+/* ── Mobile A–Z Slide-up Bottom Sheet Animations ── */
+@keyframes sheetSlideUp {
+   from {
+      transform: translateY(100%);
+      opacity: 0.85;
+   }
+   to {
+      transform: translateY(0);
+      opacity: 1;
+   }
+}
+
+@keyframes sheetFadeIn {
+   from {
+      opacity: 0;
+   }
+   to {
+      opacity: 1;
+   }
+}
+
+.animate-slide-up {
+   animation: sheetSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+   animation: sheetFadeIn 0.2s ease-out forwards;
+}
+

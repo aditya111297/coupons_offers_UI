@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="icici-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFF5EB" />
+    </linearGradient>
+    <linearGradient id="icici-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F58220" />
+      <stop offset="50%" stop-color="#EC6608" />
+      <stop offset="100%" stop-color="#A51C30" />
+    </linearGradient>
+    <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#F58220" flood-opacity="0.15" />
+    </filter>
+  </defs>
+  <rect width="200" height="200" rx="44" fill="url(#icici-bg)" stroke="#FED7AA" stroke-width="2" />
+  <!-- ICICI 'i' flame symbol -->
+  <g transform="translate(100, 105)" filter="url(#soft-shadow)">
+    <!-- Outer flame curl -->
+    <path d="M 12,-48 C 24,-48 34,-38 34,-26 C 34,-14 26,-4 18,2 C 10,8 14,18 20,24 C 26,30 20,44 4,44 C -22,44 -40,24 -40,-6 C -40,-34 -16,-48 12,-48 Z M 0,-26 C -14,-26 -22,-16 -22,-4 C -22,10 -12,24 2,24 C 8,24 10,18 6,12 C 0,4 0,-6 6,-14 C 10,-20 8,-26 0,-26 Z" fill="url(#icici-grad)" />
+    <!-- Center 'i' stem -->
+    <path d="M -4,-12 L 8,-12 L 6,18 L -6,18 Z" fill="url(#icici-grad)" />
+    <!-- Top 'i' dot -->
+    <ellipse cx="14" cy="-34" rx="7" ry="7" fill="url(#icici-grad)" />
+  </g>
+</svg>

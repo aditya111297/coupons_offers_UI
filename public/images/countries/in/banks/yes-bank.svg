@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="yes-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00358E" />
+      <stop offset="100%" stop-color="#002166" />
+    </linearGradient>
+    <filter id="tick-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.25" />
+    </filter>
+  </defs>
+  <rect width="200" height="200" rx="44" fill="url(#yes-bg)" />
+  <!-- Yes Bank red tick / checkmark -->
+  <path d="M 54,106 L 86,138 C 88,140 92,140 94,138 L 152,72 C 156,67 150,60 144,65 L 89,124 L 62,97 C 56,91 48,100 54,106 Z" fill="#ED1C24" filter="url(#tick-shadow)" />
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="sbi-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F0FDF4" />
+    </linearGradient>
+    <linearGradient id="sbi-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00A3E0" />
+      <stop offset="100%" stop-color="#0084C9" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="44" fill="url(#sbi-bg)" stroke="#A7F3D0" stroke-width="2" />
+  <!-- SBI keyhole circle logo -->
+  <circle cx="100" cy="100" r="54" fill="url(#sbi-blue)" />
+  <!-- Center circle cutout -->
+  <circle cx="100" cy="100" r="16" fill="#ffffff" />
+  <!-- Keyhole slit going to bottom edge of circle -->
+  <rect x="94" y="100" width="12" height="54" fill="#ffffff" />
+</svg>

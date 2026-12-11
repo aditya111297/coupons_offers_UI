@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <circle cx="50" cy="50" r="48" fill="#006491" />
+  <g transform="translate(50,50) scale(0.65) rotate(45) translate(-50,-50)">
+    <!-- Top Red Domino Tile -->
+    <rect x="25" y="10" width="50" height="38" rx="8" ry="8" fill="#E31837" />
+    <circle cx="39" cy="22" r="5" fill="#FFFFFF" />
+    <circle cx="61" cy="36" r="5" fill="#FFFFFF" />
+    <!-- Bottom Blue Domino Tile -->
+    <rect x="25" y="52" width="50" height="38" rx="8" ry="8" fill="#006491" stroke="#FFFFFF" stroke-width="2" />
+    <circle cx="50" cy="71" r="5" fill="#FFFFFF" />
+  </g>
+</svg>
